@@ -13,6 +13,10 @@
 
 use crate::{Clause, Lang, Sentence};
 
+/// Opt-in Drama 3 phoneme-tag previews for explicit, anchored readings.
+/// This is not a whole-sentence IPA renderer or an entry in [`Profile::ALL`].
+pub mod drama3;
+
 /// An output profile.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Profile {

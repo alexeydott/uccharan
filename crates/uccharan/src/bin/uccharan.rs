@@ -42,6 +42,56 @@
 use std::io::{BufRead, Read, Write};
 use uccharan::{profile, Lang, Mode, Normalize, Options, Phonemizer};
 
+fn drama3_preview(args: impl Iterator<Item = String>) {
+    use profile::drama3::{self, Reading, RussianPreview, Selection};
+
+    let args: Vec<_> = args.collect();
+    let [notation, start, end, expected, reading, source] = args.as_slice() else {
+        die("usage: uccharan --drama3-preview MODE START END EXPECTED READING SOURCE");
+    };
+    let offset = |s: &str| {
+        s.parse::<usize>()
+            .unwrap_or_else(|_| die("START and END must be UTF-8 byte offsets"))
+    };
+    let selection = Selection {
+        bytes: offset(start)..offset(end),
+        expected,
+    };
+    if notation == "ru-draft" {
+        let vowel = if reading == "source" {
+            None
+        } else {
+            Some(
+                reading
+                    .parse::<usize>()
+                    .unwrap_or_else(|_| die("use 'source' or a zero-based vowel index")),
+            )
+        };
+        match drama3::preview_russian(source, selection, vowel)
+            .unwrap_or_else(|e| die(&e.to_string()))
+        {
+            RussianPreview::Draft(draft) => println!("linguistic_draft_only\n{}", draft.ipa),
+            RussianPreview::Uncertain(reason) => println!("uncertain\n{reason}"),
+            _ => die("unrecognized Russian preview status"),
+        }
+    } else {
+        let syllables: Vec<_>;
+        let reading = match notation.as_str() {
+            "en-ipa" => Reading::EnglishIpa(reading),
+            "en-arpabet" => Reading::EnglishArpabet(reading),
+            "zh-tone3" => {
+                syllables = reading.split(' ').collect();
+                Reading::MandarinPinyin(&syllables)
+            }
+            "ja-pitch" => Reading::JapanesePitchRomaji(reading),
+            _ => die("MODE must be en-ipa, en-arpabet, zh-tone3, ja-pitch or ru-draft"),
+        };
+        let preview = drama3::preview_tagged(source, selection, reading)
+            .unwrap_or_else(|e| die(&e.to_string()));
+        println!("documented_hosted_syntax\n{}", preview.tagged_text());
+    }
+}
+
 fn main() {
     let mut lang = Lang::EnUs;
     let mut prof = "espeak-ipa".to_string();
@@ -62,7 +112,12 @@ fn main() {
     let mut match_options = String::new();
     let mut index_options = String::new();
     let mut match_stats = false;
-    let mut args = std::env::args().skip(1);
+    let mut args = std::env::args().skip(1).peekable();
+    if args.peek().map(String::as_str) == Some("--drama3-preview") {
+        args.next();
+        drama3_preview(args);
+        return;
+    }
     while let Some(a) = args.next() {
         match a.as_str() {
             "-l" | "--lang" => {

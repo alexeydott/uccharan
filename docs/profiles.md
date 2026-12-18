@@ -13,6 +13,10 @@ of each profile see [evaluation.md](evaluation.md).
 | `kitten` | phoneme string; ids `[0, …, 10, 0]` | Kitten TTS 0.8 ONNX models |
 | `matcha` | phoneme string; ids interspersed with 0 | Matcha-TTS |
 
+For one explicitly selected pronunciation rather than whole-text phonemisation, see the separate
+[Drama 3 preview](drama3-profile.md). It formats author-supplied English, Mandarin and Japanese
+readings; Russian is a linguistic draft only. It does not render audio.
+
 ## espeak-ipa
 
 `həlˈoʊ, wˈɜːld.` Stress marks `ˈ` `ˌ` stand immediately before the stressed vowel, length is `ː`,

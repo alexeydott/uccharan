@@ -1,0 +1,18 @@
+# Existing Windows x86_64 Rust 1.95.0, --no-default-features
+# cB-Sigma/uccharan v1.2.2 / 115092916e32e6c039ed80592dc710311d0654f0
+crates/uccharan/src/african.rs:630:25:clippy::nonminimal_bool
+crates/uccharan/src/ar/mod.rs:243:17:clippy::collapsible_match
+crates/uccharan/src/ar/mod.rs:651:25:clippy::collapsible_match
+crates/uccharan/src/indic.rs:880:24:clippy::nonminimal_bool
+crates/uccharan/src/indic.rs:882:20:clippy::nonminimal_bool
+crates/uccharan/src/indic.rs:982:28:clippy::nonminimal_bool
+crates/uccharan/src/ja/kana.rs:450:36:clippy::nonminimal_bool
+crates/uccharan/src/ja/kana.rs:450:59:clippy::nonminimal_bool
+crates/uccharan/src/kokoro.rs:633:15:clippy::overly_complex_bool_expr
+crates/uccharan/src/kokoro.rs:635:16:clippy::overly_complex_bool_expr
+crates/uccharan/src/kokoro.rs:635:17:clippy::overly_complex_bool_expr
+crates/uccharan/src/latin.rs:1951:12:clippy::nonminimal_bool
+crates/uccharan/src/lex2.rs:599:45:clippy::overly_complex_bool_expr
+crates/uccharan/src/text.rs:408:20:clippy::overly_complex_bool_expr
+crates/uccharan/src/text.rs:408:36:clippy::overly_complex_bool_expr
+crates/uccharan/src/text.rs:408:37:clippy::overly_complex_bool_expr
