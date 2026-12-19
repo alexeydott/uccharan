@@ -98,7 +98,9 @@ findings on the pinned toolchain; it does not silence those lints in new files.
 On the `alexeydott/uccharan` fork, each push to `main` is eligible for the preview workflow.
 Branch creation does not trigger a second run. The profile is available when building from the
 fork's `main`; it is not enabled by default or switched on for other phonemiser profiles. No tag
-or registry publication is needed. The inherited publishing workflows are not part of this procedure.
+or registry publication is needed. The fork does not deploy an inherited Pages site. Its main CI
+keeps the usual test matrix and, for both regular and model-enabled builds, rejects any Clippy
+finding absent from the original fork `main` on the same compiler.
 
 The artifact includes the preview-enabled `uccharan.exe`, the same-toolchain-only Rust
 `libuccharan.rlib`, the three upstream license/notice files, logs, source and toolchain provenance,

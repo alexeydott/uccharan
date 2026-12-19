@@ -22,6 +22,8 @@ env:
 
 jobs:
   build:
+    # This fork validates the library and demo in CI but does not run a Pages site.
+    if: github.repository != 'alexeydott/uccharan'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

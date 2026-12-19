@@ -32,16 +32,28 @@ jobs:
       - name: Format
         run: cargo fmt --all -- --check
       - name: Clippy
+        if: github.repository != 'alexeydott/uccharan'
         run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Compare fork Clippy with the original main
+        if: github.repository == 'alexeydott/uccharan'
+        env:
+          CLIPPY_BASE: 115092916e32e6c039ed80592dc710311d0654f0
+          CARGO_TARGET_DIR: ${{ github.workspace }}/target
+        run: |
+          git fetch --no-tags --depth=1 origin "$CLIPPY_BASE"
+          git worktree add --detach "$RUNNER_TEMP/uccharan-clippy-base" "$CLIPPY_BASE"
+          python3 .github/scripts/check-clippy-delta.py "$RUNNER_TEMP/uccharan-clippy-base"
       - name: Tests (word tables read as packs from the source tree, see .cargo/config.toml)
         run: cargo test --workspace
       - name: Tests with every word table compiled in, and the downloader builds
         run: |
           cargo test -p uccharan --features bundle
           cargo check -p uccharan --features download
+      - name: Clippy (models feature)
+        if: github.repository != 'alexeydott/uccharan'
+        run: cargo clippy -p uccharan --features models --all-targets -- -D warnings
       - name: Model packs (the models feature, on tiny packs built by the test; no model pack is published)
         run: |
-          cargo clippy -p uccharan --features models --all-targets -- -D warnings
           cargo test -p uccharan --features models --test model_packs --test arabic --test hebrew
       - name: Compiled language data is up to date
         run: |
