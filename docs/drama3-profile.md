@@ -95,9 +95,10 @@ package, create a GitHub Release/tag, run a speech model, or add a Windows DLL.
 The lint gate reports all diagnostics and rejects any change from the recorded upstream Clippy
 findings on the pinned toolchain; it does not silence those lints in new files.
 
-With Actions enabled on the fork, the job is eligible on initial creation of
-`experiment/drama3-profile` and on matching pushes. It does not need a tag or a change to the
-default branch. The inherited publishing workflows are not part of this procedure.
+On the `alexeydott/uccharan` fork, each push to `main` is eligible for the preview workflow.
+Branch creation does not trigger a second run. The profile is available when building from the
+fork's `main`; it is not enabled by default or switched on for other phonemiser profiles. No tag
+or registry publication is needed. The inherited publishing workflows are not part of this procedure.
 
 The artifact includes the preview-enabled `uccharan.exe`, the same-toolchain-only Rust
 `libuccharan.rlib`, the three upstream license/notice files, logs, source and toolchain provenance,

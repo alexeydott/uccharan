@@ -469,6 +469,8 @@ the command line):
 Integration guides: [sherpa-onnx](docs/integrations/sherpa-onnx.md),
 [Piper](docs/integrations/piper.md), [Kokoro](docs/integrations/kokoro.md),
 [bolo](docs/integrations/bolo.md). Details of each profile: [docs/profiles.md](docs/profiles.md).
+The fork also provides an opt-in [Drama 3 pronunciation preview](docs/drama3-profile.md) for an
+explicitly selected reading. It does not change ordinary phonemisation or run a speech engine.
 To run Kokoro's own `KPipeline` without espeak-ng, `uccharan.compat.misaki` replaces misaki's
 espeak-ng fallback and its espeak-ng G2P (Spanish, French, Hindi, Italian, Brazilian Portuguese):
 see [Kokoro: without espeak-ng](docs/integrations/kokoro.md#without-espeak-ng).

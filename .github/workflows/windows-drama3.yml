@@ -1,9 +1,8 @@
 name: Windows Drama 3 preview
 
 on:
-  create:
   push:
-    branches: [experiment/drama3-profile]
+    branches: [main]
 
 permissions:
   contents: read
@@ -21,35 +20,29 @@ jobs:
   preview:
     if: >-
       github.repository == 'alexeydott/uccharan'
-      && github.ref == 'refs/heads/experiment/drama3-profile'
-      && ((github.event_name == 'push' && !github.event.deleted)
-          || (github.event_name == 'create' && github.event.ref_type == 'branch'))
+      && github.ref == 'refs/heads/main'
+      && github.event_name == 'push'
+      && !github.event.deleted
     runs-on: windows-2022
     timeout-minutes: 20
     defaults:
       run:
         shell: pwsh
     steps:
-      - name: Verify the exact experimental branch and event
-        # Actions expressions compare strings case-insensitively. Check again
-        # before checkout with case-sensitive comparisons, without interpolation.
+      - name: Verify the exact fork main push
+        # Actions expressions compare strings case-insensitively. Verify the
+        # ref and push payload before checking out the exact commit.
         run: |
           if ($env:GITHUB_REPOSITORY -cne 'alexeydott/uccharan' -or
-              $env:GITHUB_REF -cne 'refs/heads/experiment/drama3-profile' -or
+              $env:GITHUB_REF -cne 'refs/heads/main' -or
+              $env:GITHUB_EVENT_NAME -cne 'push' -or
               $env:GITHUB_SHA -cnotmatch '^[0-9a-f]{40}$') {
-            throw 'Only the reviewed experiment branch may run.'
+            throw 'Only an exact push to the fork main branch may run.'
           }
           $event = Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if ($env:GITHUB_EVENT_NAME -ceq 'create') {
-            if ($event.ref_type -cne 'branch' -or $event.ref -cne 'experiment/drama3-profile') {
-              throw 'Expected the experimental branch creation event.'
-            }
-          } elseif ($env:GITHUB_EVENT_NAME -ceq 'push') {
-            if ($event.deleted -ne $false -or $event.ref -cne $env:GITHUB_REF -or $event.after -cne $env:GITHUB_SHA) {
-              throw 'Expected a non-deleting push to the exact experiment branch and commit.'
-            }
-          } else {
-            throw 'Expected a push or branch creation event.'
+          if ($event.deleted -ne $false -or $event.ref -cne $env:GITHUB_REF -or
+              $event.after -cne $env:GITHUB_SHA) {
+            throw 'Expected a non-deleting push to the exact main branch and commit.'
           }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
